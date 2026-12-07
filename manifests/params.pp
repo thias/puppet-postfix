@@ -22,7 +22,13 @@ class postfix::params {
         $readme_directory = '/usr/share/doc/postfix/README_FILES'
         $sample_directory = '/usr/share/doc/postfix/samples'
       }
-      $service_restart = '/sbin/service postfix reload'
+      # /sbin/service comes from initscripts, which minimal EL8 installs
+      # lack, so use systemctl directly where the system runs systemd
+      if versioncmp($facts['os']['release']['major'], '7') >= 0 {
+        $service_restart = '/usr/bin/systemctl reload postfix'
+      } else {
+        $service_restart = '/sbin/service postfix reload'
+      }
       $dovecot_directory = '/usr/libexec/dovecot'
       $postfix_package = 'postfix'
       $postfix_mysql_package = 'postfix-mysql'

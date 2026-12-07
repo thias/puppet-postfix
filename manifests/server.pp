@@ -162,7 +162,8 @@ class postfix::server (
 
   # Default has el5 files, for el6 a few defaults have changed
   # FIXME : el6 template works for el7, but a new one would be prettier
-  if $facts['os']['name'] =~ /RedHat|CentOS/ {
+  # RHEL and its rebuilds share the same postfix packaging
+  if $facts['os']['name'] =~ /^(RedHat|CentOS|OracleLinux|AlmaLinux|Rocky)$/ {
     if versioncmp($facts['os']['release']['major'], '6') < 0 {
       $filesuffix = '-el5'
     } elsif versioncmp($facts['os']['release']['major'], '10') >= 0 {
